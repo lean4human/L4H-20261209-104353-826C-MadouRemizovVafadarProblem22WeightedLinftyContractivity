@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes finite and infinite measures and allows a proper dense form domain. No probability normalization or positivity of the semigroup is imposed.",
+      "clause": "complex-l2-and-density",
+      "conclusion": "The single weight is sought for the semigroup on the same L² space and is measured with respect to the same measure.",
+      "definitions": "Mathlib Lp at exponent 2 is the Hilbert space of complex square-integrable equivalence classes. Density applies to the carrier of the submodule.",
+      "dependencies": "Problem 21 on pages 15–16 is the cited setting. L2Space supplies the Hilbert structure on Lp and the binder SigmaFinite supplies the measure assumption.",
+      "hypotheses": "The measure is sigma-finite. V is complex linear and dense in the L² topology, as required in the frozen assumptions.",
+      "nonvacuity": "On a one-point counting space V can be all of L². The zero form and the identity semigroup meet the assumptions with M = 1.",
+      "quantifiers": "The outer binders range over a type, its measurable space, a sigma-finite measure and a submodule of the corresponding complex L².",
+      "scope_and_credit": "This is the ambient setting shared by the section. Problem 21 separately asks for a characterization and supplies definitions used by Problem 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed angle includes zero and excludes pi over two. The inequalities allow a zero real part exactly with zero imaginary part.",
+      "clause": "form-sector-and-closure",
+      "conclusion": "The target asks for a weight for every semigroup in this form setting. It adds no boundedness or symmetry assumption on the form.",
+      "definitions": "The two diagonal inequalities describe the sector of angle arctan C with vertex zero. The form norm is the square root of its real diagonal plus the square of the L² norm.",
+      "dependencies": "FormClosed at Target lines 20–25 uses the Cauchy and convergence criteria for the form norm. The form diagonal in the frozen assumptions supplies this norm.",
+      "hypotheses": "The form is complex linear in its first variable and conjugate-linear in its second by its bundled type. Density and sequential form-norm completeness are explicit premises.",
+      "nonvacuity": "On full complex L² the form (u,v) ↦ inner ℂ v u has slope zero. Its form norm is sqrt(2) times the L² norm and is complete.",
+      "quantifiers": "A single finite real slope C works for every vector in the dense form domain. The closedness condition ranges over all sequences in that domain.",
+      "scope_and_credit": "Problem 21 on pages 15–16 specifies the sector with vertex zero and its form norm. Problem 22 imports that setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A proper dense V can be complete in the stronger form norm even when it is incomplete in the ambient L² norm.",
+      "clause": "form-norm-completeness",
+      "conclusion": "Sequential completeness supplies exactly completeness for the norm metric on the form domain, as stated on page 16.",
+      "definitions": "The displayed square-root function is computed on V using the diagonal real part of a and the L² norm of the coerced vector.",
+      "dependencies": "The local function formNorm in the Lean definition expands the square root from the frozen assumptions. Its sequential Cauchy and convergence tests use all positive real tolerances.",
+      "hypotheses": "The real part of the form is nonnegative on the diagonal. Adding the squared L² norm yields the positive definite diagonal of the Hermitian part of the form plus the ambient inner product.",
+      "nonvacuity": "The full domain with the zero form is complete in the form norm because that norm coincides with the complex L² norm.",
+      "quantifiers": "For every sequence in V whose pairwise differences eventually have form norm below each positive epsilon, there is a vector of V approached in that norm.",
+      "scope_and_credit": "The norm defining closedness is given immediately after the page break in Problem 21 and is included in the setting inherited by Problem 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The generator takes a right derivative on the nonnegative real axis at zero. The graph condition asks for a form-domain vector only when this derivative exists.",
+      "clause": "associated-operator-and-generator",
+      "conclusion": "The derivative has value −h when A f = h. The graph equivalence attaches T to the negative of the associated operator.",
+      "definitions": "Mathlib's inner ℂ w h is conjugate-linear in the test vector w and linear in h. On complex L² it integrates h times the conjugate of w.",
+      "dependencies": "The printed formula on PDF page 16 uses ⟨u,h⟩ on the right of ∀v∈V. The association uses ⟨h,v⟩ in the paper's linear-first convention. The test vector is required for the usual form operator, and density determines h.",
+      "hypotheses": "The form is densely defined. Its association equation identifies h uniquely by density. The right derivative at zero encodes the generator on its domain.",
+      "nonvacuity": "For the identity semigroup and the zero form on full L², the right derivative is zero and the association forces h = 0.",
+      "quantifiers": "For every pair f and h in complex L², the graph equivalence requires a domain element representing f and equality against every test vector in V.",
+      "scope_and_credit": "Problem 21 uses the sectorial form association and names −A as the semigroup generator. The frozen README makes the corrected integral pairing explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open sector contains every positive real time, including when C is zero. The real orbit at zero is supplied by T 0 = 1 and strong right continuity. Boundary rays of the complex sector do not occur in either weighted norm.",
+      "clause": "analytic-semigroup",
+      "conclusion": "T(0) is the identity, real positive times are in the sector, and the analytic extension agrees with the semigroup on those times.",
+      "definitions": "InSector is the open sector complementary to the form angle. For C = 0 it is the right half-plane. T is operator-valued and AnalyticAt uses the complex scalars.",
+      "dependencies": "Problem 21 states L² contractivity on the complementary sector. Its interior suffices for the Lean extension, since the strongly continuous real semigroup is determined by the generator and the question only uses real times.",
+      "hypotheses": "The closed sectorial form generation theorem gives the complex analytic contraction semigroup on the sector of angle π/2 − arctan C. The target spells out its open-sector law, norm bound and real-axis strong continuity.",
+      "nonvacuity": "For the zero form take T(z) = I for all z. The constant extension satisfies all analytic, norm, addition and continuity conditions.",
+      "quantifiers": "The addition law and operator norm conditions quantify over the open dual sector. Continuity at zero is required for every L² orbit along the nonnegative real axis.",
+      "scope_and_credit": "The analytic assumptions spell out the bounded analytic semigroup in the frozen Problem 21 setting for an accretive form at vertex zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the identity is consistent with M = 1. A zero input has zero essential norm and remains zero under the complex linear operator.",
+      "clause": "uniform-essential-supremum-bound",
+      "conclusion": "The finite right-hand side also forces T(t)f to be essentially bounded. The codomain L² gives the other half of the intersection.",
+      "definitions": "MemLp at exponent infinity expresses essential boundedness. eLpNorm at infinity is the essential supremum of the pointwise norm under the same measure.",
+      "dependencies": "Problem 22 invokes equation (1) and gives the normalization M ≥ 1 explicitly. The extended norm casts this nonnegative finite real constant by ENNReal.ofReal.",
+      "hypotheses": "M is at least one. The bound is uniform over all nonnegative times, with no requirement of sup-norm contractivity before weighting.",
+      "nonvacuity": "On the two-point counting space the damped rotation has a uniform sup norm bound of two. The identity semigroup gives a second instance with M = 1.",
+      "quantifiers": "One real M is chosen before the time and the input. The time ranges over the nonnegative reals and the input ranges over L² classes with finite essential supremum.",
+      "scope_and_credit": "The uniform bound is a premise of Problem 22. The separate request in Problem 21 asks how to characterize this premise in terms of the form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A representative may vanish on a null set. Real inversion is total in Lean, and the reciprocal agrees with the ordinary inverse on the conull positive set.",
+      "clause": "admissible-weight",
+      "conclusion": "The chosen weight is positive almost everywhere and bounded above and away from zero essentially, so multiplying by it defines an equivalent essential supremum norm.",
+      "definitions": "A real measurable representative models the L∞ weight class. Its positivity holds almost everywhere and its reciprocal is essentially bounded.",
+      "dependencies": "Problem 22 specifies positivity and both essential bounds. Choosing a measurable representative of a real L∞ class preserves the reciprocal and all weighted norms up to almost-everywhere equality.",
+      "hypotheses": "MemLp g and MemLp of its reciprocal impose separate finite essential bounds. Values on null sets do not affect any of these conditions.",
+      "nonvacuity": "The constant function one is an admissible weight on every measure space and makes the contraction inequality true for the identity semigroup.",
+      "quantifiers": "For each admissible semigroup an existential quantifier chooses one real function before any of the time and input quantifiers in the conclusion.",
+      "scope_and_credit": "This is the admissible function in Problem 22. The existence question has the weighted inequality as a further obligation on that same function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the norms agree because T(0) is the identity. The order of quantifiers precludes choosing another weight for a different time or input.",
+      "clause": "weighted-contractivity-and-direction",
+      "conclusion": "The target fixes the affirmative implication with weighted output norm at most weighted input norm. Its negation expresses a counterexample to existence of such a weight.",
+      "definitions": "The coerced real weight multiplies the complex L² representatives. Both weighted expressions use essential suprema with respect to the original measure.",
+      "dependencies": "Problem 22 refers directly to equation (3) on page 16. The finite-measure positive-semigroup comment on page 18 also uses T(t)(1/g) ≤ 1/g for this multiplier convention.",
+      "hypotheses": "The same weight and measure occur on both sides. The premise MemLp f at infinity restricts the input to the stated intersection.",
+      "nonvacuity": "The identity instance has the weight one. The two-point rotation yields an instance where every positive weight violates the bound at some positive time.",
+      "quantifiers": "After g is chosen, the target ranges over every real t at least zero and every essentially bounded input in complex L².",
+      "scope_and_credit": "The paper gives the opposite implication from weighted contractivity to uniform boundedness in the comments to Problem 21. Problem 22 asks for the forward implication fixed here. Problems 23 and 24 address characterization and construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The publication poses the question in full generality. Its later discussion of positive semigroups on finite measure spaces adds restrictions for that separate discussion.",
+      "clause": "source-and-affirmative-proposition",
+      "conclusion": "The Lean declaration fixes the affirmative answer to the existence question on page 17. A counterexample to that answer proves its negation.",
+      "definitions": "The source title page names Madou, Remizov and Vafadar as editors. Page 18 records the role of Peer Kunstmann as the Section 6 communicator.",
+      "dependencies": "The PDF title page, Problem 21 on pages 15–16, equations (1) and (3), Problem 22 on page 17 and the communication credit on page 18 fix the provenance.",
+      "hypotheses": "Problem 22 incorporates the form setting and explicitly assumes equation (1) with M at least one. The same measure defines the complex L² and all essential sup norms.",
+      "nonvacuity": "The valid two-point counting space belongs to the paper's σ-finite setting, so a semigroup there can settle the universal existence assertion.",
+      "quantifiers": "The universal quantifiers range over the setting named in Problem 21. The existence asserted within that scope concerns one g for each admissible semigroup.",
+      "scope_and_credit": "The source leaves the individual proposer unnamed for Problem 22. The editors, Section 6 communicator and subsequent TrureTuring counterexample have separate roles.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "67279282c6640737375a5a7d65297516dd0f4a2a8d12caa6f22a4b25183bc259",
+  "repository": "lean4human/L4H-20261209-104353-826C-MadouRemizovVafadarProblem22WeightedLinftyContractivity",
+  "reviewer_operation": "site-review--lvfyjba-7L-3QbVIAc8cFH3qUSZ5jeE9uYNhehfQAg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The arXiv:2410.00416v2 PDF was checked directly on pages 15–18. Problem 22 on page 17 imports the complex σ-finite L², dense form domain, sector, form norm and analytic semigroup from Problem 21. It assumes the same M ≥ 1 for all nonnegative times and tests equation (3) for one admissible weight on L² ∩ L∞. The frozen README specifies the standard association with the test vector in the inner product, repairing the misprinted ⟨u,h⟩ on page 16. Mathlib's reversed slot convention yields the same integral. The weighted condition is anchored to equation (3). The clipping threshold in the separate equation (4) discussion corresponds to the reciprocal multiplier for the same weight. The target fixes the affirmative implication and the clause pairs anchor each obligation to the exact frozen README and Lean bytes. The title page identifies the editors and page 18 identifies the communicator.",
+  "source_digest": "533aba6ee343ea3f3ee452a9d0757405160ba5d9c230775752d2b905bcd4a87d",
+  "target_id": "proposition"
+}
