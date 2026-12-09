@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(\\Omega,\\mu)$ be a $\\sigma$-finite measure space. Put $H=L^2(\\Omega,\\mu;\\mathbb C)$. Let $V\\subseteq H$ be a dense complex subspace and let $a:V\\times V\\to\\mathbb C$ be a closed sectorial sesquilinear form, linear in its first argument and conjugate-linear in its second. Its numerical range lies in $\\{0\\}\\cup\\{z\\ne 0:|\\arg z|\\le\\theta\\}$ for some $0\\le\\theta<\\pi/2$. Closedness means that $V$ is complete in the norm $(\\operatorname{Re}a(u,u)+\\|u\\|_2^2)^{1/2}$.",
+      "id": "complex-l2-and-density",
+      "lean_fragment": "  ∀ (Ω : Type u) [MeasurableSpace Ω] (μ : Measure Ω) [SigmaFinite μ]\n    (V : Submodule ℂ (MadouRemizovVafadar22.L2 μ))\n    (a : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ) (T : ℂ → MadouRemizovVafadar22.L2 μ →L[ℂ]\n      MadouRemizovVafadar22.L2 μ) (C : ℝ),\n    Dense (V : Set (MadouRemizovVafadar22.L2 μ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(\\Omega,\\mu)$ be a $\\sigma$-finite measure space. Put $H=L^2(\\Omega,\\mu;\\mathbb C)$. Let $V\\subseteq H$ be a dense complex subspace and let $a:V\\times V\\to\\mathbb C$ be a closed sectorial sesquilinear form, linear in its first argument and conjugate-linear in its second. Its numerical range lies in $\\{0\\}\\cup\\{z\\ne 0:|\\arg z|\\le\\theta\\}$ for some $0\\le\\theta<\\pi/2$. Closedness means that $V$ is complete in the norm $(\\operatorname{Re}a(u,u)+\\|u\\|_2^2)^{1/2}$.",
+      "id": "form-sector-and-closure",
+      "lean_fragment": "    Dense (V : Set (MadouRemizovVafadar22.L2 μ)) →\n    0 ≤ C →\n    (∀ v : V, 0 ≤ (a v v).re ∧ |(a v v).im| ≤ C * (a v v).re) →\n    MadouRemizovVafadar22.FormClosed a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Closedness means that $V$ is complete in the norm $(\\operatorname{Re}a(u,u)+\\|u\\|_2^2)^{1/2}$.",
+      "id": "form-norm-completeness",
+      "lean_fragment": "def MadouRemizovVafadar22.FormClosed {H : Type*} [NormedAddCommGroup H] [Module ℂ H]\n    {V : Submodule ℂ H} (a : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ) : Prop :=\n  let formNorm := fun v : V => Real.sqrt ((a v v).re + ‖(v : H)‖ ^ 2)\n  ∀ s : ℕ → V,\n    (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ m ≥ N, ∀ n ≥ N, formNorm (s m - s n) < ε) →\n    ∃ v : V, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, formNorm (s n - v) < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A$ be the operator associated with $a$: $Au=h$ on $D(A)$ exactly when $u\\in V$ and $a(u,v)=\\int_\\Omega h\\,\\overline v\\,d\\mu$ for all $v\\in V$. The generator $-A$ gives the bounded analytic semigroup $T$ on $H$. Assume there is one real constant $M\\ge1$ such that",
+      "id": "associated-operator-and-generator",
+      "lean_fragment": "def MadouRemizovVafadar22.AssociatedGenerator\n    {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω}\n    {V : Submodule ℂ (Lp ℂ 2 μ)} (a : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ)\n    (T : ℂ → Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) : Prop :=\n  ∀ f h : Lp ℂ 2 μ,\n    HasDerivWithinAt (fun t : ℝ => T (t : ℂ) f) (-h) (Ici 0) 0 ↔\n      ∃ v : V, (v : Lp ℂ 2 μ) = f ∧ ∀ w : V, a v w = inner ℂ (w : Lp ℂ 2 μ) h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A$ be the operator associated with $a$: $Au=h$ on $D(A)$ exactly when $u\\in V$ and $a(u,v)=\\int_\\Omega h\\,\\overline v\\,d\\mu$ for all $v\\in V$. The generator $-A$ gives the bounded analytic semigroup $T$ on $H$. Assume there is one real constant $M\\ge1$ such that",
+      "id": "analytic-semigroup",
+      "lean_fragment": "    T 0 = 1 →\n    (∀ z w : ℂ, MadouRemizovVafadar22.InSector C z →\n      MadouRemizovVafadar22.InSector C w → T (z + w) = T z * T w) →\n    (∀ z : ℂ, MadouRemizovVafadar22.InSector C z →\n      AnalyticAt ℂ T z ∧ ‖T z‖ ≤ 1) →\n    (∀ f : MadouRemizovVafadar22.L2 μ,\n      ContinuousWithinAt (fun t : ℝ => T (t : ℂ) f) (Ici 0) 0) →\n    MadouRemizovVafadar22.AssociatedGenerator a T →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A$ be the operator associated with $a$: $Au=h$ on $D(A)$ exactly when $u\\in V$ and $a(u,v)=\\int_\\Omega h\\,\\overline v\\,d\\mu$ for all $v\\in V$. The generator $-A$ gives the bounded analytic semigroup $T$ on $H$. Assume there is one real constant $M\\ge1$ such that\n$$\n\\|T(t)f\\|_\\infty\\le M\\|f\\|_\\infty\n\\qquad(t\\ge 0,\\ f\\in L^2(\\Omega,\\mu)\\cap L^\\infty(\\Omega,\\mu)).\n$$\nAll $L^\\infty$ norms are essential suprema for $\\mu$.",
+      "id": "uniform-essential-supremum-bound",
+      "lean_fragment": "    (∃ M : ℝ, 1 ≤ M ∧ ∀ t : ℝ, 0 ≤ t → ∀ f : MadouRemizovVafadar22.L2 μ,\n      MemLp f ∞ μ → eLpNorm (T (t : ℂ) f) ∞ μ ≤ ENNReal.ofReal M * eLpNorm f ∞ μ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the setting below, does there always exist a real weight $g\\in L^\\infty(\\Omega,\\mu)$ with $g>0$ $\\mu$-almost everywhere and $1/g\\in L^\\infty(\\Omega,\\mu)$ such that",
+      "id": "admissible-weight",
+      "lean_fragment": "    ∃ g : Ω → ℝ, Measurable g ∧ MemLp g ∞ μ ∧\n      MemLp (fun x => (g x)⁻¹) ∞ μ ∧ (∀ᵐ x ∂μ, 0 < g x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the setting below, does there always exist a real weight $g\\in L^\\infty(\\Omega,\\mu)$ with $g>0$ $\\mu$-almost everywhere and $1/g\\in L^\\infty(\\Omega,\\mu)$ such that\n$$\n\\|gT(t)f\\|_\\infty\\le \\|gf\\|_\\infty\n\\qquad(t\\ge 0,\\ f\\in L^2(\\Omega,\\mu)\\cap L^\\infty(\\Omega,\\mu))?\n$$\nThe weight may depend on the semigroup. A single weight must work for all times and inputs.",
+      "id": "weighted-contractivity-and-direction",
+      "lean_fragment": "    ∃ g : Ω → ℝ, Measurable g ∧ MemLp g ∞ μ ∧\n      MemLp (fun x => (g x)⁻¹) ∞ μ ∧ (∀ᵐ x ∂μ, 0 < g x) ∧\n      ∀ t : ℝ, 0 ≤ t → ∀ f : MadouRemizovVafadar22.L2 μ, MemLp f ∞ μ →\n        eLpNorm (fun x => (g x : ℂ) * T (t : ℂ) f x) ∞ μ ≤\n          eLpNorm (fun x => (g x : ℂ) * f x) ∞ μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Kodjo Raphaël Madou, Ivan Remizov and Reihaneh Vafadar (eds.), Open problems in one-parameter operator semigroups theory, arXiv:2410.00416v2 (2024), §6, p. 17, Problem 22. Problem 21 supplies the setting on pp. 15–16, including (1) and (3) on p. 16.",
+      "id": "source-and-affirmative-proposition",
+      "lean_fragment": "/-- The affirmative proposition in arXiv:2410.00416v2, Problem 22.\nThe L∞ bounds are essential norms for the same measure throughout. -/\ndef wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0b53d60adbcb5640cfd59673284a4e3af8cd8bc6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the affirmative existence claim for one weight in the full complex L² setting. It makes the form, its generator and the real-time weight inequality explicit.",
+      "credit": "Kodjo Raphaël Madou, Ivan Remizov and Reihaneh Vafadar edited the 2024 collection. Page 18 credits Peer Kunstmann with communicating Section 6. The preprint poses Problem 22 on page 17. TrureTuring gives the subsequent two-point counterexample.",
+      "motivation": "Multiplying by a positive weight with bounded reciprocal gives an equivalent essential supremum norm. The question asks when uniform L∞ boundedness guarantees contractivity in that norm.",
+      "statement": "In the setting below, does there always exist a real weight $g\\in L^\\infty(\\Omega,\\mu)$ with $g>0$ $\\mu$-almost everywhere and $1/g\\in L^\\infty(\\Omega,\\mu)$ such that\n$$\n\\|gT(t)f\\|_\\infty\\le \\|gf\\|_\\infty\n\\qquad(t\\ge 0,\\ f\\in L^2(\\Omega,\\mu)\\cap L^\\infty(\\Omega,\\mu))?\n$$\nThe weight may depend on the semigroup. A single weight must work for all times and inputs.",
+      "title": "Problem 22 on weighted L∞-contractivity of operator semigroups"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标明确写出了 σ-有限测度上的复 L²、闭扇形型及关联解析半群，并将单个正权重的存在性固定为肯定命题。",
+      "credit": "Kodjo Raphaël Madou、Ivan Remizov 和 Reihaneh Vafadar 是 2024 年问题集的编者。第 18 页署名 Peer Kunstmann 为第 6 节通信者。预印本第 17 页提出问题 22，后续的两点反例归功于 TrureTuring。",
+      "motivation": "正权重与其倒数本性有界时，乘以权重给出等价的本性上确界范数。问题询问一致有界性能否保证这种加权范数下的收缩性。",
+      "statement": "在下列设定中，是否总存在实权重 $g\\in L^\\infty(\\Omega,\\mu)$，满足 $g>0$ $\\mu$-几乎处处且 $1/g\\in L^\\infty(\\Omega,\\mu)$，并且\n$$\n\\|gT(t)f\\|_\\infty\\le \\|gf\\|_\\infty\n\\qquad(t\\ge 0,\\ f\\in L^2(\\Omega,\\mu)\\cap L^\\infty(\\Omega,\\mu))?\n$$\n权重可以依赖于半群。同一个权重须对所有时间和输入成立。",
+      "title": "问题 22：算子半群的加权 L∞ 收缩性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-104353-826C-MadouRemizovVafadarProblem22WeightedLinftyContractivity",
+  "review_scope": {
+    "boundary_cases": "The zero-angle form, the time zero identity, finite counting measure and null-set modifications of the weight are covered by the stated assumptions.",
+    "correspondence": {
+      "conclusion": "There exists a single essentially bounded positive real weight with essentially bounded reciprocal, satisfying the weighted inequality for every allowed time and input.",
+      "correspondence": "The target expands the form and semigroup premises, uses actual Lp classes and essential norms, and places the weight outside the universal time and input quantifiers.",
+      "definitions": "Complex L² over a sigma-finite measure, a densely defined closed accretive sectorial form, its associated operator and the analytic semigroup generated by its negative.",
+      "hypotheses": "The semigroup has one real L∞ bound M at least one, for all nonnegative real times and all inputs in L² intersect L∞.",
+      "reviewer": "site-review--lvfyjba-7L-3QbVIAc8cFH3qUSZ5jeE9uYNhehfQAg",
+      "scope": "The target covers Problem 22 for the general form setting on pages 15–17. Problems 21, 23 and 24 ask separately for a form criterion, an existence characterization and a weight construction. Positivity is a direction discussed on page 18.",
+      "source_statement": "arXiv:2410.00416v2, Section 6, p. 17, Problem 22, using the setting of Problem 21 and equations (1) and (3) on pp. 15–16."
+    },
+    "dependencies": "The formulation follows Problem 21 for the associated operator and Problem 22 for equations (1) and (3). The pairing on page 16 has a misprinted variable. Its test slot is restored by the standard form association. Mathlib supplies complex Lp classes, the inner product, the real right derivative and extended essential sup norms.",
+    "domains": "The type and sigma-finite measure are arbitrary within the universe of the target. Its form domain is a dense complex submodule of L². The weight is a measurable real representative, and the tested inputs are complex.",
+    "nonvacuity": "The zero form on a full complex L² space and its identity semigroup give a direct witness to the assumptions, with M = 1.",
+    "preparer": "site-publication-0b53d60adbcb5640cfd59673284a4e3af8cd8bc6",
+    "reviewer": "site-review--lvfyjba-7L-3QbVIAc8cFH3qUSZ5jeE9uYNhehfQAg",
+    "source_sha256": "533aba6ee343ea3f3ee452a9d0757405160ba5d9c230775752d2b905bcd4a87d",
+    "target_digest": "0fe8e232ba72b8d4d630abd0e5d889034b15c0c2e03f8b58708e5d340a616d67"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kodjo Raphaël Madou",
+      "Ivan Remizov",
+      "Reihaneh Vafadar"
+    ],
+    "locator": "arXiv:2410.00416v2, §6, Problem 22 (p. 17), with Problem 21 (pp. 15–16) and equations (1) and (3) (p. 16).",
+    "path": "README.md",
+    "prior_credit": "Madou, Remizov and Vafadar edited the problem list. Section 6 is credited as communicated by Peer Kunstmann. Problem 22 is posed as a question in this version. The TrureTuring two-point matrix counterexample gives a negative answer by realizing the matrix as the operator of a form on the two-point counting-measure space.",
+    "revision": "0b53d60adbcb5640cfd59673284a4e3af8cd8bc6",
+    "sha256": "533aba6ee343ea3f3ee452a9d0757405160ba5d9c230775752d2b905bcd4a87d"
+  },
+  "source_digest": "533aba6ee343ea3f3ee452a9d0757405160ba5d9c230775752d2b905bcd4a87d",
+  "sources": {
+    "README.md": {
+      "sha256": "533aba6ee343ea3f3ee452a9d0757405160ba5d9c230775752d2b905bcd4a87d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Analysis.Calculus.FDeriv.Analytic\nimport Mathlib.Analysis.Normed.Operator.Mul\nimport Mathlib.MeasureTheory.Function.L2Space\nimport Mathlib.MeasureTheory.Function.LpSpace.Complete\n\nopen MeasureTheory Set\nopen scoped ENNReal\n\nuniverse u\n\nabbrev MadouRemizovVafadar22.L2 {Ω : Type u} [MeasurableSpace Ω] (μ : Measure Ω) :=\n  Lp ℂ 2 μ\n\n/-- The open sector dual to the form sector with slope bound `C = tan θ`. -/\ndef MadouRemizovVafadar22.InSector (C : ℝ) (z : ℂ) : Prop :=\n  0 < z.re ∧ C * |z.im| < z.re\n\n/-- Sequential completeness in the form norm on its domain. -/\ndef MadouRemizovVafadar22.FormClosed {H : Type*} [NormedAddCommGroup H] [Module ℂ H]\n    {V : Submodule ℂ H} (a : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ) : Prop :=\n  let formNorm := fun v : V => Real.sqrt ((a v v).re + ‖(v : H)‖ ^ 2)\n  ∀ s : ℕ → V,\n    (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ m ≥ N, ∀ n ≥ N, formNorm (s m - s n) < ε) →\n    ∃ v : V, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, formNorm (s n - v) < ε\n\n/-- The graph of the right generator is the negative of the graph associated\nto the form. Real times are represented by their embedding into `ℂ`. -/\ndef MadouRemizovVafadar22.AssociatedGenerator\n    {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω}\n    {V : Submodule ℂ (Lp ℂ 2 μ)} (a : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ)\n    (T : ℂ → Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) : Prop :=\n  ∀ f h : Lp ℂ 2 μ,\n    HasDerivWithinAt (fun t : ℝ => T (t : ℂ) f) (-h) (Ici 0) 0 ↔\n      ∃ v : V, (v : Lp ℂ 2 μ) = f ∧ ∀ w : V, a v w = inner ℂ (w : Lp ℂ 2 μ) h\n\n/-- The affirmative proposition in arXiv:2410.00416v2, Problem 22.\nThe L∞ bounds are essential norms for the same measure throughout. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (Ω : Type u) [MeasurableSpace Ω] (μ : Measure Ω) [SigmaFinite μ]\n    (V : Submodule ℂ (MadouRemizovVafadar22.L2 μ))\n    (a : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ) (T : ℂ → MadouRemizovVafadar22.L2 μ →L[ℂ]\n      MadouRemizovVafadar22.L2 μ) (C : ℝ),\n    Dense (V : Set (MadouRemizovVafadar22.L2 μ)) →\n    0 ≤ C →\n    (∀ v : V, 0 ≤ (a v v).re ∧ |(a v v).im| ≤ C * (a v v).re) →\n    MadouRemizovVafadar22.FormClosed a →\n    T 0 = 1 →\n    (∀ z w : ℂ, MadouRemizovVafadar22.InSector C z →\n      MadouRemizovVafadar22.InSector C w → T (z + w) = T z * T w) →\n    (∀ z : ℂ, MadouRemizovVafadar22.InSector C z →\n      AnalyticAt ℂ T z ∧ ‖T z‖ ≤ 1) →\n    (∀ f : MadouRemizovVafadar22.L2 μ,\n      ContinuousWithinAt (fun t : ℝ => T (t : ℂ) f) (Ici 0) 0) →\n    MadouRemizovVafadar22.AssociatedGenerator a T →\n    (∃ M : ℝ, 1 ≤ M ∧ ∀ t : ℝ, 0 ≤ t → ∀ f : MadouRemizovVafadar22.L2 μ,\n      MemLp f ∞ μ → eLpNorm (T (t : ℂ) f) ∞ μ ≤ ENNReal.ofReal M * eLpNorm f ∞ μ) →\n    ∃ g : Ω → ℝ, Measurable g ∧ MemLp g ∞ μ ∧\n      MemLp (fun x => (g x)⁻¹) ∞ μ ∧ (∀ᵐ x ∂μ, 0 < g x) ∧\n      ∀ t : ℝ, 0 ≤ t → ∀ f : MadouRemizovVafadar22.L2 μ, MemLp f ∞ μ →\n        eLpNorm (fun x => (g x : ℂ) * T (t : ℂ) f x) ∞ μ ≤\n          eLpNorm (fun x => (g x : ℂ) * f x) ∞ μ\n",
+    "state": "preparing",
+    "target_digest": "0fe8e232ba72b8d4d630abd0e5d889034b15c0c2e03f8b58708e5d340a616d67"
+  },
+  "target_id": "proposition"
+}
