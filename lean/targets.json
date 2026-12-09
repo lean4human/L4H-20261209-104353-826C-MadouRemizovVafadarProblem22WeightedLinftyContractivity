@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-104353-826C-MadouRemizovVafadarProblem22WeightedLinftyContractivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the setting below, does there always exist a real weight $g\\in L^\\infty(\\Omega,\\mu)$ with $g>0$ $\\mu$-almost everywhere and $1/g\\in L^\\infty(\\Omega,\\mu)$ such that\n$$\n\\|gT(t)f\\|_\\infty\\le \\|gf\\|_\\infty\n\\qquad(t\\ge 0,\\ f\\in L^2(\\Omega,\\mu)\\cap L^\\infty(\\Omega,\\mu))?\n$$\nThe weight may depend on the semigroup. A single weight must work for all times and inputs.",
+          "title": "Problem 22 on weighted L∞-contractivity of operator semigroups",
+          "value": "A positive weight with essentially bounded reciprocal defines an equivalent essential supremum norm by multiplication. The question asks whether uniform L∞-boundedness yields contractivity in an equivalent norm of this particular form."
+        },
+        "zh": {
+          "statement": "在下列设定中，是否总存在实权重 $g\\in L^\\infty(\\Omega,\\mu)$，满足 $g>0$ $\\mu$-几乎处处且 $1/g\\in L^\\infty(\\Omega,\\mu)$，并且\n$$\n\\|gT(t)f\\|_\\infty\\le \\|gf\\|_\\infty\n\\qquad(t\\ge 0,\\ f\\in L^2(\\Omega,\\mu)\\cap L^\\infty(\\Omega,\\mu))?\n$$\n权重可以依赖于半群。同一个权重须对所有时间和输入成立。",
+          "title": "问题 22：算子半群的加权 L∞ 收缩性",
+          "value": "正权重及其倒数本性有界时，乘以权重定义一个等价的本性上确界范数。原题询问一致 L∞ 有界性是否足以保证半群在这种等价范数下具有收缩性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kodjo Raphaël Madou",
+          "Ivan Remizov",
+          "Reihaneh Vafadar"
+        ],
+        "locator": "arXiv:2410.00416v2, §6, Problem 22 (p. 17), with Problem 21 (pp. 15–16) and equations (1) and (3) (p. 16).",
+        "path": "README.md",
+        "prior_credit": "Madou, Remizov and Vafadar edited the problem list. Section 6 is credited as communicated by Peer Kunstmann. Problem 22 is posed as a question in this version. The TrureTuring two-point matrix counterexample gives a negative answer by realizing the matrix as the operator of a form on the two-point counting-measure space.",
+        "revision": "0b53d60adbcb5640cfd59673284a4e3af8cd8bc6",
+        "sha256": "533aba6ee343ea3f3ee452a9d0757405160ba5d9c230775752d2b905bcd4a87d"
+      },
+      "state": "preparing",
+      "target_digest": "0fe8e232ba72b8d4d630abd0e5d889034b15c0c2e03f8b58708e5d340a616d67"
+    }
+  }
 }
