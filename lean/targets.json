@@ -33,11 +33,11 @@
         "locator": "arXiv:2410.00416v2, §6, Problem 22 (p. 17), with Problem 21 (pp. 15–16) and equations (1) and (3) (p. 16).",
         "path": "README.md",
         "prior_credit": "Madou, Remizov and Vafadar edited the problem list. Section 6 is credited as communicated by Peer Kunstmann. Problem 22 is posed as a question in this version. The TrureTuring two-point matrix counterexample gives a negative answer by realizing the matrix as the operator of a form on the two-point counting-measure space.",
-        "revision": "0b53d60adbcb5640cfd59673284a4e3af8cd8bc6",
-        "sha256": "533aba6ee343ea3f3ee452a9d0757405160ba5d9c230775752d2b905bcd4a87d"
+        "revision": "b9d3fd8e9ac2bdfd68c4c985a85e09816bdfc62c",
+        "sha256": "f76a741b6bd9f7da7c03fd054016066c7dd5f2fb9602fe7860e88a93ab6805c0"
       },
       "state": "preparing",
-      "target_digest": "0fe8e232ba72b8d4d630abd0e5d889034b15c0c2e03f8b58708e5d340a616d67"
+      "target_digest": "72945df4e783548828416e384b6a03e3daeee0197b7cd285de5d9e593094e56f"
     }
   }
 }
