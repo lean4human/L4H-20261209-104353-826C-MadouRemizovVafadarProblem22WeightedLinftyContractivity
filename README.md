@@ -24,6 +24,25 @@ $$
 $$
 All $L^\infty$ norms are essential suprema for $\mu$.
 
+## Source attribution
+
+Authors: Kodjo Raphaël Madou, Ivan Remizov, Reihaneh Vafadar
+
+Location: arXiv:2410.00416v2, §6, Problem 22 (p. 17), with Problem 21 (pp. 15–16) and equations (1) and (3) (p. 16).
+
+Madou, Remizov and Vafadar edited the problem list. Section 6 is credited as communicated by Peer Kunstmann. Problem 22 is posed as a question in this version. The TrureTuring two-point matrix counterexample gives a negative answer by realizing the matrix as the operator of a form on the two-point counting-measure space.
+
+Previous manuscript commit: `0b53d60adbcb5640cfd59673284a4e3af8cd8bc6`
+
+## 中文题面
+
+在下列设定中，是否总存在实权重 $g\in L^\infty(\Omega,\mu)$，满足 $g>0$ $\mu$-几乎处处且 $1/g\in L^\infty(\Omega,\mu)$，并且
+$$
+\|gT(t)f\|_\infty\le \|gf\|_\infty
+\qquad(t\ge 0,\ f\in L^2(\Omega,\mu)\cap L^\infty(\Omega,\mu))?
+$$
+权重可以依赖于半群。同一个权重须对所有时间和输入成立。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

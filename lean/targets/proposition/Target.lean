@@ -9,7 +9,7 @@ open scoped ENNReal
 
 universe u
 
-abbrev MadouRemizovVafadar22.L2 {Ω : Type u} [MeasurableSpace Ω] (μ : Measure Ω) :=
+noncomputable abbrev MadouRemizovVafadar22.L2 {Ω : Type u} [MeasurableSpace Ω] (μ : Measure Ω) :=
   Lp ℂ 2 μ
 
 /-- The open sector dual to the form sector with slope bound `C = tan θ`. -/
