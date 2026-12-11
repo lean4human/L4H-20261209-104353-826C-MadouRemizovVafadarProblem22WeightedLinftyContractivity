@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain may be the entire Hilbert space. The σ-finite measure need not be finite.",
+      "clause": "measure-and-domain",
+      "conclusion": "This clause fixes the ambient data for the conditional existence of a weighted norm.",
+      "definitions": "SigmaFinite is the measure hypothesis. The L2 abbreviation is Lp over complex scalars at exponent two.",
+      "dependencies": "The L2 abbreviation, Mathlib measure class, Submodule and Dense specify the source data.",
+      "hypotheses": "The form domain is a complex submodule whose underlying set is dense in the full L² space.",
+      "nonvacuity": "A two-point counting-measure space has a σ-finite measure and admits the full dense domain.",
+      "quantifiers": "The type, measurable structure, measure and form subspace are universally bound before any witnesses.",
+      "scope_and_credit": "This is the ambient setting carried from Problem 21 on page 15 into Problem 22 on page 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the real part vanishes the imaginary part must also vanish. C = 0 allows a nonnegative real diagonal.",
+      "clause": "sectorial-form",
+      "conclusion": "The diagonal inequalities place the form values in the vertex-zero sector used by the generation setting.",
+      "definitions": "C = tan θ recovers the source angle via arctan. The bundled form is linear in its first slot and conjugate-linear in its second.",
+      "dependencies": "The real and imaginary parts of ℂ and Mathlib sesquilinear maps encode the sector condition directly.",
+      "hypotheses": "Every diagonal value has nonnegative real part and absolute imaginary part bounded by C times its real part.",
+      "nonvacuity": "The zero sesquilinear form and a positive multiple of the inner-product form both satisfy these bounds.",
+      "quantifiers": "One nonnegative finite slope C controls every diagonal value a(v,v) throughout the fixed domain.",
+      "scope_and_credit": "The form conditions come from Problem 21 on page 15. They apply to complex forms on the specified domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the zero vector the form norm is zero. For the zero form it reduces to the ambient L² norm.",
+      "clause": "form-closedness",
+      "conclusion": "The conclusion of FormClosed keeps the limit within the original form domain and uses the same norm.",
+      "definitions": "The form norm is the square root of the real diagonal value plus the squared ambient L² norm.",
+      "dependencies": "FormClosed uses real square root, ambient L² norm and the sequential characterization of norm completeness.",
+      "hypotheses": "FormClosed is a premise of the target. The sector condition ensures nonnegative real diagonal values.",
+      "nonvacuity": "The full L² domain with the zero form is complete in this norm by completeness of L².",
+      "quantifiers": "Every form-norm Cauchy sequence in V admits a limit in V, with a tail bound for each positive tolerance.",
+      "scope_and_credit": "Problem 21 defines closedness by the form norm on page 16. This completeness concerns V with that norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The derivative at the boundary is within Ici 0. The identity at time zero gives the correct starting point for its difference quotient.",
+      "clause": "associated-generator",
+      "conclusion": "The biconditional identifies the domain and action of the right generator with the negative of the operator associated to a.",
+      "definitions": "Mathlib inner ℂ w h is the integral of h times the conjugate of w. The first argument of inner carries conjugation.",
+      "dependencies": "HasDerivWithinAt, complex inner and the inclusion of the form domain in L² express the graph without a separately bundled A.",
+      "hypotheses": "The graph uses the derivative along nonnegative real times at zero. Its value is −h when the associated operator maps f to h.",
+      "nonvacuity": "The zero form paired with the identity semigroup has the generator graph with output zero, using density of the full form domain.",
+      "quantifiers": "For every pair f,h in complex L² the graph equivalence quantifies over a representative in V and all test vectors in V.",
+      "scope_and_credit": "The printed page 16 pairing omits the test vector. The manuscript restores the standard sesquilinear pairing, with the generator sign also confirmed on page 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive real times belong to every such sector, and zero has its separately specified identity and right continuity.",
+      "clause": "analytic-semigroup",
+      "conclusion": "The operator family obeys addition as composition and is the identity at zero. The right-generator clause identifies its real-time generator.",
+      "definitions": "InSector uses 0 < Re z and C times the absolute imaginary part strictly below Re z, the interior of the sector complementary to the form angle.",
+      "dependencies": "AnalyticAt and the continuous-linear endomorphism norm describe the complex-time extension in the L² operator norm.",
+      "hypotheses": "The source generation setting on page 16 supplies analyticity and L² contractivity in that sector, together with strong continuity at real zero.",
+      "nonvacuity": "The constant identity family satisfies the sector law, analyticity, bound and continuity conditions on a full L² space.",
+      "quantifiers": "The law holds for each pair of complex times in the open sector. Analyticity and the operator bound hold at every sector point.",
+      "scope_and_credit": "Page 16 gives the complementary sector contractivity used here. The weighted conclusion needs only the real-time restriction, including t = 0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero this becomes the identity estimate with M at least one. The estimate also includes f = 0.",
+      "clause": "uniform-bound",
+      "conclusion": "The output essential norm is bounded by M times that of the input. Finiteness of the right side enforces essential boundedness of the output.",
+      "definitions": "As f is already in complex L², MemLp f ∞ μ expresses the further essential boundedness of the input.",
+      "dependencies": "eLpNorm at exponent infinity gives the essential supremum, and ENNReal.ofReal embeds the nonnegative constant.",
+      "hypotheses": "M ≥ 1 is the stated premise in Problem 22. The uniform estimate applies under the fixed measure on both sides.",
+      "nonvacuity": "The identity semigroup admits M = 1 and its restriction to L² ∩ L∞ satisfies the required estimate.",
+      "quantifiers": "A single real M is chosen before all nonnegative real t and all f in the intersection domain.",
+      "scope_and_credit": "This is equation (1) on page 16 with the M ≥ 1 condition stated explicitly by Problem 22 on page 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values of the inverse on a null zero set may use the totalized real inverse in Lean without affecting the essential norm.",
+      "clause": "admissible-weight",
+      "conclusion": "The two essential bounds and positivity make multiplication by g define an equivalent essential supremum norm.",
+      "definitions": "MemLp at infinity encodes essential boundedness of both the measurable representative and its reciprocal.",
+      "dependencies": "A measurable representative may be chosen for an L∞ weight. Mathlib uses MemLp and an ae filter for the conditions.",
+      "hypotheses": "The weight is measured against the same μ as every input and norm, and its strict positivity is an almost-everywhere condition.",
+      "nonvacuity": "The constant weight one has all admissibility properties, including on σ-finite spaces of infinite measure.",
+      "quantifiers": "There is one existential real-valued weight after the form and semigroup premises and before the universal time and input quantifiers.",
+      "scope_and_credit": "The weight constraints are stated in the text of Problem 22 and in the lead-in to equation (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 both weighted norms agree by T 0 = 1. Null-set changes in the representatives leave both norms invariant.",
+      "clause": "weighted-contraction",
+      "conclusion": "The left-hand weighted output norm is at most the right-hand weighted input norm, with constant one.",
+      "definitions": "The same real g is coerced to ℂ and multiplied pointwise into both T(t)f and f before taking the essential supremum.",
+      "dependencies": "Pointwise multiplication and eLpNorm at infinity implement the weighted norm on the representatives of L² functions.",
+      "hypotheses": "The estimate uses the same measure and function class as equation (1). The weight is chosen under the semigroup hypotheses.",
+      "nonvacuity": "For the identity semigroup and weight one the estimate is equality for all tested inputs and times.",
+      "quantifiers": "After g is fixed, the weighted inequality holds at every real t ≥ 0 for every essentially bounded complex L² input.",
+      "scope_and_credit": "Equation (3) is the conclusion in the affirmative form of Problem 22. The paper credits Peer Kunstmann for communicating Section 6.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4714e27f44d7e26e1cfc921c28b6574469e10ff5b9ec778636a308b260498bd2",
+  "repository": "lean4human/L4H-20261209-104353-826C-MadouRemizovVafadarProblem22WeightedLinftyContractivity",
+  "reviewer_operation": "site-review-vagNxKTM3pgwEbmqvJq1DSNri03Y3lDNZh4zUVf0U6M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 22 on page 17 imports the setting of Problem 21 on pages 15–16 and explicitly requires (1) for M ≥ 1. The clauses account for the σ-finite complex L² setting, sectorial sesquilinear form and its closedness, the associated negative generator and analytic semigroup, the uniform bound, the admissible weight and the quantified weighted contractivity (3). The surrounding characterization and construction problems have separate statements.",
+  "source_digest": "f76a741b6bd9f7da7c03fd054016066c7dd5f2fb9602fe7860e88a93ab6805c0",
+  "target_id": "proposition"
+}
